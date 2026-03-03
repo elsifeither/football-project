@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payments</title>
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/payments.css" />
+  </head>
+  <body>
+    <header>
+      <div class="navbar-div">
+        <nav class="navbar">
+          <div class="logo">
+            <img src="/images/football-team-logo.png" alt="logo" />
+          </div>
+
+          <div class="nav-links">
+            <a href="index.html">Начало</a>
+
+            <div class="dropdown">
+              <a href="schedule.html">График▾</a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a href="schedule.html">Тренировки</a>
+                </li>
+                <li>
+                  <a href="schedule.html">Мачове</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="dropdown">
+              <a href="payments.html">Такси▾</a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a href="payments.html">Плати такса</a>
+                </li>
+                <li>
+                  <a href="payments-history.html">Плащания</a>
+                </li>
+              </ul>
+            </div>
+
+            <a href="history.html">Профил</a>
+            <a href="contacts.html">Контакти</a>
+          </div>
+
+          <div class="auth-buttons">
+            <a href="/login" class="login-register-btn hidden">Влизане</a>
+            <a href="/register" class="login-register-btn">Регистрация</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="payments-page">
+      <section class="payments-container">
+        <h1 class="page-title">История на плащанията</h1>
+
+        <div class="card">
+          <div
+            class="payment-item history"
+            th:each="payment : ${paymentHistory}"
+          >
+            <div>
+              <strong th:text="${payment.month + ' ' + payment.year}">
+                Февруари 2025
+              </strong>
+              <p>
+                Платено на
+                <span th:text="${payment.paidAt}"> 02.02.2025 </span>
+              </p>
+            </div>
+
+            <span class="status success" th:text="${payment.status}">
+              Платено
+            </span>
+          </div>
+
+          <p
+            th:if="${#lists.isEmpty(paymentHistory)}"
+            style="text-align: center; color: #6b7280"
+          >
+            Все още нямате направени плащания.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-div">
+        <div class="footer-section">
+          <h3>ФК Сандански</h3>
+          <p>Официален сайт на клуба.</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Контакти</h3>
+          <p>Имейл: Sandanski@gmail.com</p>
+          <p>Телефон: +359 888 123 456</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Социални мрежи</h3>
+          <div class="social-icons">
+            <a
+              href="https://www.facebook.com/profile.php?id=100067555290745&sk=photos"
+              ><img src="/images/facebook-logo.png" alt="Facebook"
+            /></a>
+
+            <a
+              href="https://www.facebook.com/profile.php?id=100067555290745&sk=photos"
+              ><img src="/images/instagram-logo.png" alt="Instagram"
+            /></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">&copy; 2025 ФК Сандански</div>
+    </footer>
+  </body>
+</html>
